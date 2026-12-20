@@ -98,6 +98,7 @@ export class Loom {
   private buffer: WebGLBuffer
   private vao: WebGLVertexArrayObject
   private empty: WebGLVertexArrayObject
+  private sharpness = 2
   private view = { width: 1, height: 1 }
   private pull = { x: 9, y: 9, dx: 0, dy: 0, vx: 0, vy: 0 }
   private data = new Float32Array(0)
@@ -134,10 +135,19 @@ export class Loom {
 
   resize() {
     const { clientWidth, clientHeight } = this.canvas
-    const ratio = Math.min(window.devicePixelRatio || 1, 2)
+    const ratio = Math.min(window.devicePixelRatio || 1, this.sharpness)
     this.view = { width: Math.max(clientWidth, 1), height: Math.max(clientHeight, 1) }
     this.canvas.width = Math.round(this.view.width * ratio)
     this.canvas.height = Math.round(this.view.height * ratio)
+  }
+
+  /** Trade sharpness for speed. False once there is nothing left to give. */
+  coarsen(): boolean {
+    const now = Math.min(window.devicePixelRatio || 1, this.sharpness)
+    if (now <= 0.75) return false
+    this.sharpness = Math.max(now * 0.75, 0.75)
+    this.resize()
+    return true
   }
 
   /** Drag the cloth by a pointer movement, given in CSS pixels relative to the canvas. */

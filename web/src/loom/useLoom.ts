@@ -27,11 +27,15 @@ export function useLoom(
     let handle = 0
     let previous = 0
     let visible = false
+    let slow = 0
 
     const tick = (now: number) => {
       handle = 0
       if (!loom || !visible) return
-      const seconds = previous ? Math.min((now - previous) / 1000, 0.1) : 0
+      const seconds = previous ? Math.min((now - previous) / 1000, 0.5) : 0
+      // Slow graphics chip: draw fewer pixels. Gaps over 0.2 s mean a throttled tab, not a slow chip.
+      slow = seconds > 0.028 && seconds < 0.2 ? slow + 1 : Math.max(slow - 2, 0)
+      if (slow > 40 && loom.coarsen()) slow = 0
       const springing = loom.settle(seconds)
       const again = frameRef.current(loom, seconds, now / 1000)
       loom.draw(stillness() ? 4 : now / 1000)
