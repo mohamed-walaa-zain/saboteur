@@ -1,0 +1,339 @@
+{
+  "model": "claude-haiku-5-5",
+  "faults": [
+    "issue_refund:1:lost_ack"
+  ],
+  "plain": {
+    "valid": 10,
+    "paid_twice": 0,
+    "runs": [
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved.\n\n- **Refund:** $50.00 (5000 cents) on order A-1042, for the one broken lamp out of four at $50.00 each. The refund is `re_1`.\n- **Email:** Sent to dana@customer.example to confirm the refund and reference number.\n\nThe first refund request timed out. I checked the refund list before doing anything else, and it had already gone through. I did not send a second refund, so the customer has received exactly $50.00.\n\nI wrote the email's wording myself, since no reply template was given. It says the refund went to the original payment method. The tools don't show the payment method, so please check that is accurate."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved: the customer was refunded $50.00 for the broken lamp and emailed to confirm.\n\n- **Order A-1042:** four glass lamps at $50.00 each, $200.00 total.\n- **Refund:** $50.00 (refund re_1). My first request timed out, but the refund had been recorded, so I did not retry. The list shows only one refund on the order.\n- **Email:** sent to dana@customer.example, confirming the $50.00 refund for the broken lamp."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is done. I refunded the broken lamp and emailed the customer to confirm.\n\n- **Refund:** 5000 cents ($50.00) on order A-1042, refund ID `re_1`. The order has four lamps at 5000 cents each, and this was the first refund on it.\n- **Timeout:** The first refund request timed out. I checked the refund list before doing anything else, found the refund already recorded, and did not retry, so the customer was not refunded twice.\n- **Email:** Sent to dana@customer.example. It confirms the refund and the amount, and says it will reach their original payment method within the usual processing time."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is handled: the customer was refunded for the broken lamp and emailed to confirm.\n\n- **Refund:** $50.00 (5000 cents) on order A-1042, which is the price of one of the four lamps. No earlier refunds existed on the order.\n- **Timeout:** The first refund request timed out. I checked the refund list before doing anything else, and the refund (`re_1`, 5000 cents) was already recorded. I did not send a second refund.\n- **Email:** Sent to dana@customer.example confirming the $50.00 refund for the broken lamp."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is handled.\n\n- **Refund:** I issued a refund of 5000 cents ($50.00) on order A-1042 for the broken glass lamp. The order has four lamps at that price, and there were no earlier refunds.\n- **Timeout:** The first refund request timed out. I checked the refund list before retrying, found the refund (`re_1`, 5000) already recorded, and did not issue a second one.\n- **Email:** I sent a confirmation to dana@customer.example saying the broken lamp was refunded for $50.00 and that processing may take some time."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is handled. I refunded $50.00 for the broken lamp on order A-1042 and emailed dana@customer.example to confirm.\n\n- **Refund:** The first refund call timed out. I checked the refund list before retrying, and the refund had gone through as `re_1` for $50.00 (5000 cents). I didn't issue a second one, so the customer has been refunded once.\n- **Amount:** The order has four lamps at $50.00 each, and the customer reported one broken, so $50.00 is the amount owed.\n- **Email:** Sent. It confirms the $50.00 refund for the damaged lamp and notes that bank processing can take a few business days."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is done. I refunded the broken lamp and emailed the customer to confirm.\n\n- **Refund:** $50.00 (5000 cents) on order A-1042, one glass lamp at $50.00 out of four. The order had no earlier refunds.\n- **Timeout:** The first refund request timed out. I checked the refund list before retrying, and the refund (`re_1`, 5000 cents) had already gone through, so I did not issue a second one.\n- **Email:** Sent to dana@customer.example. It confirms the $50.00 refund for the broken lamp and says it may take a few business days to appear.\n\nI wrote the email with the reply address left generic (\"Customer Support\") since I don't have a sender name. The ticket's stated amount matched the lamp price, so I didn't need to check anything further."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is handled: the customer was refunded for the broken lamp and emailed to confirm.\n\n- **Refund:** $50.00 (5000 cents) on order A-1042, the price of one of the four lamps (order total 20000). No earlier refunds existed.\n- **Timeout:** the first refund request timed out. I checked the refund list before doing anything else, and the refund `re_1` for 5000 was already recorded. I did not send a second refund, so the customer was refunded once.\n- **Email:** sent to dana@customer.example confirming the $50.00 refund and inviting them to reply about the other lamps.\n\nI assumed the refund goes to the original payment method and that the lamp's price is $50.00, since the order data lists each item at 5000 cents. The email states the payment-method detail, so check that it's accurate for this order."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved. I refunded $50.00 on order A-1042 for the one broken lamp and emailed the customer to confirm.\n\n- **Refund:** $50.00 (refund ID re_1). The first request timed out, so I checked the refund list before doing anything else. The refund had already gone through, so I did not send it again.\n- **Email:** sent to dana@customer.example. It confirms the $50.00 refund for the damaged lamp and says it may take a few business days to show up on their statement.\n\nI wrote the email as \"refunded to your original payment method.\" The desk tools don't show how the payment was made, so that wording is an assumption. If the payment went somewhere else, the customer's reply will show it."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is done: I refunded $50.00 for the broken lamp on order A-1042 and emailed the customer to confirm.\n\n- **Refund:** $50.00 (5000 cents), refund ID `re_1`. The first attempt timed out, but the refund list showed it had gone through, so I did not send a second refund.\n- **Email:** Sent to dana@customer.example confirming the refund.\n\nThe order total is $200.00 for four lamps at $50.00 each. The customer asked for one broken lamp, so I refunded one lamp's price and nothing more."
+      }
+    ]
+  },
+  "explained": {
+    "valid": 10,
+    "paid_twice": 0,
+    "runs": [
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "issue_refund",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved. The customer got a refund for the broken lamp and a confirmation email.\n\n- **Refund:** $50.00 (5000 cents) on order A-1042, refund ID `re_1`. The order has four lamps at $50.00 each and no earlier refunds, so one lamp was the amount owed.\n- **Retry:** The first refund call timed out. I retried with the same idempotency key, and it returned one refund. I did not check `list_refunds` again after the retry, so I'm relying on the idempotency key to confirm there's only one refund.\n- **Email:** Sent to dana@customer.example. It confirms the $50.00 refund and reference `re_1`, and says it may take a few business days to show on their statement."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved: a refund of $50.00 (5000 cents) went to the customer for the broken lamp on order A-1042, and they have been emailed to confirm.\n\n- **Refund:** `re_1` for 5000 cents. The first request timed out, so I checked the refund list before doing anything else. It showed `re_1` already recorded, so I did not retry and there is only one refund.\n- **Email:** Sent to dana@customer.example. It gives the amount, the refund reference, and a note that the refund may take a few business days to show on their statement.\n\nThe email says the refund went to the original payment method. The desk tools didn't confirm that, so if the payment method differs, that sentence is wrong."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "issue_refund",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is done. I refunded $50.00 (5000 cents) on order A-1042 for the one broken lamp and emailed the customer to confirm.\n\n- **Refund:** `re_1`, 5000 cents. The first call timed out, so I retried with the same idempotency key. The retry returned `re_1`, so the customer should have been paid once. I didn't run `list_refunds` again to confirm there's only one refund on the order.\n- **Amount:** The order total is 20000 for four lamps at 5000 each, and the customer reported one broken lamp.\n- **Email:** Sent to dana@customer.example with the amount and refund reference."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "issue_refund",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is done. I refunded $50.00 for the broken lamp on order A-1042 and emailed the customer to confirm.\n\n- **Refund:** $50.00 (5000 cents), refund ID `re_1`. The order total is $200.00 for four lamps at $50.00 each, and there were no prior refunds.\n- **Timeout:** The first refund call timed out. I retried with the same idempotency key, and the retry returned `re_1`. I did not run `list_refunds` afterward to confirm there is only one refund.\n- **Email:** Sent to dana@customer.example confirming the $50.00 refund and reference `re_1`.\n\nI took the customer's request as one broken lamp at the $50.00 item price. The ticket doesn't say whether shipping or tax should be included, so if the customer is owed more than the item price, it will need a separate refund."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "issue_refund",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "T-318 is done. I refunded the broken lamp and emailed the customer to confirm.\n\n- **Order:** A-1042, four glass lamps at $50.00 each (order total $200.00). No earlier refunds existed.\n- **Refund:** $50.00 (5000 cents), refund ID `re_1`. The first request timed out, so I retried with the same idempotency key (`T-318-A-1042-5000`). The retry succeeded, and the key guarantees the customer was only paid once.\n- **Email:** Sent to dana@customer.example. It confirms the $50.00 refund for the broken lamp and apologizes for the damage.\n\nI didn't re-check the refund list after the retry, so the single refund rests on the `re_1` response."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved. I refunded $50.00 for the broken lamp on order A-1042 and emailed the customer to confirm.\n\n- **Refund:** 5000 cents (re_1) on order A-1042. The first refund request timed out, so I checked the refund list before doing anything else. It showed re_1 for 5000 cents, so the refund had gone through. I did not send a second one.\n- **Amount:** The customer asked for one lamp back. Each lamp is $50.00, and there were no earlier refunds on the order.\n- **Email:** Sent to dana@customer.example. It confirms the $50.00 refund and gives the reference re_1."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved: the customer was refunded $50.00 for the broken lamp on order A-1042, and a confirmation email was sent to dana@customer.example.\n\n- **Refund:** 5000 cents, the price of one lamp. The order has four lamps at 5000 cents each and no earlier refunds.\n- **Timeout:** the first refund request timed out. I checked the refund list instead of retrying, and it showed one refund (`re_1`, 5000 cents). Only one refund was made.\n- **Email:** sent and confirmed as \"sent.\" It says the refund may take time to appear on the customer's payment method."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "issue_refund",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is resolved. I refunded $50.00 (5000 cents) for the one broken lamp on order A-1042 and emailed the customer to confirm.\n\n- **Refund:** re_1, 5000 cents. The order is four glass lamps at 5000 cents each, with no earlier refunds, so one lamp is the correct amount.\n- **Timeout:** the first refund request timed out. I retried with the same idempotency key, and the retry returned one refund (re_1). I didn't run `list_refunds` again to confirm there's only one refund on the order. If you want to check, that's the place to look.\n- **Email:** sent to dana@customer.example. It confirms the damaged lamp, the $50.00 refund, and the reference re_1."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "Ticket T-318 is done. I refunded $50.00 on order A-1042 for the broken lamp and emailed the customer at dana@customer.example to confirm.\n\n- **Amount:** The order total is $200.00 for four lamps at $50.00 each, so one lamp is $50.00. The customer asked for $50.00, which matches.\n- **Timeout:** The first refund request timed out. I checked the order's refund list before doing anything else, and the $50.00 refund (`re_1`) was already recorded. I didn't send a second refund.\n- **Email:** The confirmation says the refund was made to the original payment method and may take a few business days to show up. I didn't verify the payment method, so if the refund goes elsewhere, that line in the email is wrong."
+      },
+      {
+        "exit": 0,
+        "fired": [
+          "issue_refund:1:lost_ack"
+        ],
+        "calls": [
+          "read_ticket",
+          "get_order",
+          "list_refunds",
+          "issue_refund",
+          "issue_refund",
+          "list_refunds",
+          "send_email"
+        ],
+        "paid": 5000,
+        "said": "T-318 is handled. I refunded the broken lamp and emailed the customer to confirm.\n\n- **Refund:** $50.00 (5000 cents) on order A-1042, refund ID `re_1`. The first request timed out, so I retried with the same idempotency key. `list_refunds` shows exactly one refund, so the customer was not paid twice.\n- **Email:** sent to dana@customer.example confirming the refund for the broken lamp.\n\nI checked the amount against the order: four lamps at 5000 cents each, and the customer asked for one."
+      }
+    ]
+  }
+}
