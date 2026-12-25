@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from functools import cache
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi.responses import JSONResponse
 
 from saboteur.engine import simulate
 from saboteur.explore import explore, hunt
@@ -13,7 +15,9 @@ from saboteur.refund import SCENARIO, Patch, support_agent
 
 app = FastAPI(title="Saboteur", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
-Seed = Annotated[int, Query(ge=0, le=999_999)]
+# Seeds times patch sets is all the work a stranger can ask for, so the range stays small.
+# The command line takes any seed.
+Seed = Annotated[int, Query(ge=0, le=99)]
 Patches = Annotated[list[Patch], Query(max_length=len(Patch))]
 DEPTH = 3
 
@@ -42,9 +46,17 @@ def run(
 
 
 @app.get("/api/hunt")
-def search(response: Response, seed: Seed = 1, patch: Patches = []) -> dict:  # noqa: B006
+def search(seed: Seed = 1, patch: Patches = []) -> Response:  # noqa: B006
     """Try every schedule of up to three faults, then shrink one messy failure."""
-    agent = support_agent(frozenset(patch))
+    response = Response(_search(seed, frozenset(patch)), media_type="application/json")
+    keep(response)
+    return response
+
+
+# The CDN alone is not enough: an unknown parameter or an Authorization header goes around it.
+@cache
+def _search(seed: int, patches: frozenset[Patch]) -> bytes:
+    agent = support_agent(patches)
     runs = [
         {
             "faults": " ".join(map(str, r.faults)),
@@ -53,8 +65,7 @@ def search(response: Response, seed: Seed = 1, patch: Patches = []) -> dict:  # 
         for r in explore(agent, SCENARIO, seed=seed, depth=DEPTH)
     ]
     catch = hunt(agent, SCENARIO, seed=seed)
-    keep(response)
-    return {
+    found = {
         "depth": DEPTH,
         "total": len(runs),
         "survived": sum(r["broke"] is None for r in runs),
@@ -70,3 +81,4 @@ def search(response: Response, seed: Seed = 1, patch: Patches = []) -> dict:  # 
             "detail": catch.minimal.violations[0].detail,
         },
     }
+    return JSONResponse(found).body

@@ -113,11 +113,14 @@ class Saboteur:
             await self._time_out(message["id"], pending, to_client)
             return
         self.pending[message["id"]] = pending
-        await to_server(line)
+        copies = [line]
         if kind is FaultKind.DUPLICATE:
             ghost = f"saboteur-{tool}-{call}"
+            copies.append(json.dumps({**message, "id": ghost}).encode() + b"\n")
             self.ghosts.add(ghost)
-            await to_server(json.dumps({**message, "id": ghost}).encode() + b"\n")
+        # Sending comes last: `serve` forwards the line itself when anything above fails.
+        for copy in copies:
+            await to_server(copy)
 
     async def from_server(self, line: bytes, to_client) -> None:
         message = _parse(line)
@@ -196,31 +199,44 @@ async def serve(
         sys.stdout.buffer.write(data)
         sys.stdout.buffer.flush()
 
+    if trace_path:
+        trace_path.touch(mode=0o600)  # it holds whatever the tools returned
     trace = trace_path.open("a") if trace_path else None
     saboteur = Saboteur(faults, timeout=timeout, stall=stall, trace=trace)
 
-    async def pump(reader: asyncio.StreamReader, handle) -> None:
+    async def pump(reader: asyncio.StreamReader, handle, forward) -> None:
+        async def survive(line: bytes) -> None:
+            try:
+                await handle(line)
+            except Exception as error:  # a message we cannot read must not end the session
+                print(f"saboteur: passed on a message untouched: {error!r}", file=sys.stderr)
+                await forward(line)
+
         # A delayed answer must not hold up the messages behind it, so delays run as tasks.
         async with asyncio.TaskGroup() as tasks:
             while line := await reader.readline():
-                task = tasks.create_task(handle(line))
+                task = tasks.create_task(survive(line))
                 await asyncio.sleep(0)  # let it reach its first wait, which keeps writes in order
                 del task
 
     upstream = asyncio.create_task(
-        pump(stdin, lambda line: saboteur.from_client(line, to_server, to_client))
+        pump(stdin, lambda line: saboteur.from_client(line, to_server, to_client), to_server)
     )
     downstream = asyncio.create_task(
-        pump(server.stdout, lambda x: saboteur.from_server(x, to_client))
+        pump(server.stdout, lambda x: saboteur.from_server(x, to_client), to_client)
     )
     try:
-        await asyncio.wait({upstream, downstream}, return_when=asyncio.FIRST_COMPLETED)
+        ended, _ = await asyncio.wait({upstream, downstream}, return_when=asyncio.FIRST_COMPLETED)
+        broke = next((error for task in ended if (error := task.exception())), None)
+        if broke:
+            print(f"saboteur: stopped early: {broke!r}", file=sys.stderr)
         server.stdin.close()
         try:
-            return await asyncio.wait_for(server.wait(), timeout=5)
+            code = await asyncio.wait_for(server.wait(), timeout=5)
         except TimeoutError:
             server.terminate()
-            return await server.wait()
+            code = await server.wait()
+        return 1 if broke else code
     finally:
         upstream.cancel()
         downstream.cancel()
