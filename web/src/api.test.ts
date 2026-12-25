@@ -20,4 +20,5 @@ test('an address with nonsense in it falls back to something valid', () => {
     patches: [],
     faults: {},
   })
+  assert.equal(fromQuery('?seed=100')?.seed, 1)
 })

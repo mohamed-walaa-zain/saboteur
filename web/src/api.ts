@@ -102,7 +102,7 @@ export function fromQuery(search: string): Plan | null {
   if (![...query.keys()].some((key) => ['seed', 'patch', 'fault'].includes(key))) return null
   const seed = Number(query.get('seed') ?? 1)
   return {
-    seed: Number.isInteger(seed) && seed >= 0 && seed <= 999_999 ? seed : 1,
+    seed: Number.isInteger(seed) && seed >= 0 && seed <= 99 ? seed : 1,
     patches: PATCHES.filter((patch) => query.getAll('patch').includes(patch)),
     faults: toFaults(query.getAll('fault').slice(0, 12)),
   }

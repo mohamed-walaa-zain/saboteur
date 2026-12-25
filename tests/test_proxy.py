@@ -1,6 +1,7 @@
 """Drives the proxy with the official MCP client and a real MCP server, over real pipes."""
 
 import json
+import subprocess
 import sys
 
 import pytest
@@ -85,6 +86,37 @@ async def test_answers_can_be_stale_corrupt_or_poisoned(tmp_path):
 async def test_stall_is_slow_but_correct(tmp_path):
     seen, _, trace = await talk(tmp_path, ["issue_refund:1:stall"], [REFUND])
     assert seen[0]["amount"] == 5000 and trace[0]["seconds"] >= 0.4
+
+
+CALL = '{"id": 1, "method": "tools/call", "params": {"name": "t"}}'
+FINE = '{"id": 2, "result": {}}'
+
+
+@pytest.mark.parametrize(
+    ("sent", "answer"),
+    [
+        (CALL, '{"id": {}, "result": {}}'),
+        (CALL, '{"id": 1, "result": {"content": [1]}}'),
+        (CALL, '{"id": 1, "result": ' + "[" * 200_000 + "]" * 200_000 + "}"),
+        ('{"id": 1, "method": "tools/call", "params": [1]}', '{"id": 1, "result": 1}'),
+    ],
+    ids=["object id", "broken content", "deep nesting", "list params"],
+)
+def test_a_malformed_message_passes_through_and_the_session_goes_on(tmp_path, sent, answer):
+    answers, trace = tmp_path / "answers", tmp_path / "t.jsonl"
+    answers.write_text(f"{answer}\n{FINE}\n")
+    server = "import sys; input(); print(open(sys.argv[1]).read(), end='', flush=True); input()"
+    command = [sys.executable, "-m", "saboteur.cli", "proxy", "--fault", "t:1:corrupt"]
+    command += ["--trace", str(trace), "--", sys.executable, "-c", server, str(answers)]
+    pipe = subprocess.PIPE
+    with subprocess.Popen(command, stdin=pipe, stdout=pipe, stderr=pipe, text=True) as proxy:
+        proxy.stdin.write(f"{sent}\n")
+        proxy.stdin.flush()
+        seen = [proxy.stdout.readline().strip() for _ in range(2)]
+        proxy.stdin.close()
+        assert "passed on a message untouched" in proxy.stderr.read()
+    assert seen == [answer, FINE]
+    assert trace.stat().st_mode & 0o077 == 0
 
 
 @pytest.mark.parametrize("text", ["issue_refund", "issue_refund:0:drop", ":1:drop", "x:1:nope"])
